@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension>
+	<information>
+		<name>NOS_photoframe</name>
+		<version>1.0</version>
+		<author>nostromo</author>
+		<id>nos_photoframe</id>
+	</information>
+	<menus>
+		<menu type="json" dynamic="true">nos_photoframe.json</menu>
+	</menus>
+</extension>

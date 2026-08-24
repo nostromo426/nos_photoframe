@@ -1,0 +1,143 @@
+{
+  "comment001": "NOS_photoframe KUAL helper",
+  "comment002": "",
+  "comment003": "start/stop/configure/uninstall NOS_photoframe",
+  "comment004": "",
+  "comment005": "kual_helper: 2026-30-08/23/26 20:30:28 ",
+  "comment006": "based on https://github.com/aesuli/Kindle-Photo-Frame",
+  "comment007": "",
+  "items": [
+    {
+      "name": "nos_photoframe",
+      "priority": -1,
+      "items": [
+        {
+          "name": "Show current settings",
+          "items": [
+            {
+              "name": "Version: v1.0",
+              "action": ":",
+              "exitmenu": false
+            },
+            {
+              "name": "NOS_photoframe App: stopped",
+              "action": ":",
+              "exitmenu": false
+            },
+            {
+              "name": "Logging: disabled",
+              "action": ":",
+              "exitmenu": false
+            },
+            {
+              "name": "Refresh Interval: 1 hour",
+              "action": ":",
+              "exitmenu": false
+            },
+            {
+              "name": "[1] Picture folder:",
+              "action": ":",
+              "exitmenu": false
+            },
+            {
+              "name": "[2] /mnt/us/extensions/nos_photoframe/pictures",
+              "action": ":",
+              "exitmenu": false
+            }
+          ]
+        },
+        {
+          "name": "start NOS_photoframe (currently stopped)",
+          "action": "./bin/kual_helper.sh",
+          "params": "toggle_npf",
+          "exitmenu": false,
+          "refresh": true
+        },
+        {
+          "name": "enabled logging (currently disabled)",
+          "action": "./bin/kual_helper.sh",
+          "params": "toggle_log",
+          "exitmenu": false,
+          "refresh": true
+        },
+        {
+          "name": "set refresh rate",
+          "items": [
+            {
+              "name": "1 minute (for testing only)",
+              "action": "./bin/kual_helper.sh",
+              "params": "refresh=60",
+              "exitmenu": false,
+              "refresh": true
+            },
+            {
+              "name": "15 minutes",
+              "action": "./bin/kual_helper.sh",
+              "params": "refresh=900",
+              "exitmenu": false,
+              "refresh": true
+            },
+            {
+              "name": "1 hour",
+              "action": "./bin/kual_helper.sh",
+              "params": "refresh=3600",
+              "exitmenu": false,
+              "refresh": true
+            },
+            {
+              "name": "6 hours",
+              "action": "./bin/kual_helper.sh",
+              "params": "refresh=21600",
+              "exitmenu": false,
+              "refresh": true
+            },
+            {
+              "name": "12 hours",
+              "action": "./bin/kual_helper.sh",
+              "params": "refresh=43200",
+              "exitmenu": false,
+              "refresh": true
+            },
+            {
+              "name": "24 hours",
+              "action": "./bin/kual_helper.sh",
+              "params": "refresh=86400",
+              "exitmenu": false,
+              "refresh": true
+            },
+            {
+              "name": "1 week",
+              "action": "./bin/kual_helper.sh",
+              "params": "refresh=604800",
+              "exitmenu": false,
+              "refresh": true
+            }
+          ]
+        },
+        {
+          "name": "toggle imagefolder location",
+          "action": "./bin/kual_helper.sh",
+          "params": "toggle_prl",
+          "exitmenu": false,
+          "refresh": true
+        },
+        {
+          "name": "uninstall NOS_photoframe",
+          "items": [
+            {
+              "name": "YES, really uninstall NOS_photoframe.",
+              "action": "./bin/kual_helper.sh",
+              "params": "uninstall",
+              "exitmenu": true
+            },
+            {
+              "name": "NO, keep NOS_photoframe installed.",
+              "action": ":",
+              "exitmenu": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
