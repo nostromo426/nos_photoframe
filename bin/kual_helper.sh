@@ -270,25 +270,33 @@ toggle() {
   ITEM="$1"
   case "$ITEM" in
     PRL_BASEDIR)
-      [ "$PRL_BASEDIR" = "/mnt/us/documents/pictures" ] && new="/mnt/us/extensions/nos_photoframe/pictures" || new="/mnt/us/documents/pictures"
+      if [ "$PRL_BASEDIR" = "/mnt/us/documents/pictures" ]; then
+        NEW_VALUE="/mnt/us/extensions/nos_photoframe/pictures"
+      else
+        NEW_VALUE="/mnt/us/documents/pictures"
+        if ! [ -d "$NEW_VALUE" ]; then
+          mkdir -p "$NEW_VALUE"
+        fi
+      fi
+      log_line "toggling PRL_BASEDIR ($PRL_BASEDIR -> $NEW_VALUE)"
     ;;
     LOG_ENABLED)
-      [ "$LOG_ENABLED" = 0 ] && new=1 || new=0
-      log_line "toggling LOG_ENABLED ($LOG_ENABLED -> $new)"
+      [ "$LOG_ENABLED" = 0 ] && NEW_VALUE=1 || NEW_VALUE=0
+      log_line "toggling LOG_ENABLED ($LOG_ENABLED -> $NEW_VALUE)"
     ;;
     NPF_ENABLED)
       if [ "$NPF_ENABLED" = 0 ]; then
-        new=1
+        NEW_VALUE=1
         sh "$PWD/bin/$ME_NPF_APP" &
       else
-        new=0
+        NEW_VALUE=0
         for ps in $(ps auwwwx | awk '/'"$ME_NPF_APP"'/ { print $2 }') ; do kill -9 "$ps" ; done
       fi
-      log_line "toggling NPF_ENABLED ($NPF_ENABLED -> $new)"
+      log_line "toggling NPF_ENABLED ($NPF_ENABLED -> $NEW_VALUE)"
     ;;
   esac
 
-  sed -i "s|^${ITEM}=.*|${ITEM}=$new|" "$CONF_FILE"
+  sed -i "s|^${ITEM}=.*|${ITEM}=$NEW_VALUE|" "$CONF_FILE"
 
   read_config
   write_menu

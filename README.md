@@ -27,9 +27,20 @@ This install guide assumes the Kindle device ...
   - Link the fbink binary to "/usr/local/bin/": `ln -s /path/to/fbink /usr/local/bin/fbink`.
   - Remount the file system with ro rights: `mntroot ro`.
 - Download NOS_photoframe.
-- Copy the files, or extract the tar-ball to `/mnt/us/extensions/`.
-- Create a pictures directory in either `/mnt/us/extensions/nos_photoframe/` (default location) or `/mnt/us/documents/`.
-- Copy your images to the `pictures` folder that was just created.
+- Copy the files, or extract the tar-ball to `/mnt/us/extensions/nos`, so that there is this file/directory structure on the device:
+  ```
+  /mnt/us/extensions/nos_photoframe/
+    |-- bin/
+    |   |-- kual_helper.sh
+    |   `-- nos_photoframe.sh
+    |-- config.xml
+    |-- nos_photoframe.json
+    |-- pictures/
+    |-- README.md
+    `-- settings.cfg
+  ```
+- Copy your images to the `pictures` folder. The default one is located in `/mnt/us/extensions/nos_photoframe/`, alternatively you can use `/mnt/us/documents/`.
+  The alternative path will be created from the application once you toggle the imagefolder location in the configuration menu.
 - Restart KUAL.
 - A new menu `nos_photoframe` should show up.
 - Tap the `nos_photoframe` menu item and configure to your likings.
