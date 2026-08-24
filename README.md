@@ -27,7 +27,7 @@ This install guide assumes the Kindle device ...
   - Link the fbink binary to "/usr/local/bin/": `ln -s /path/to/fbink /usr/local/bin/fbink`.
   - Remount the file system with ro rights: `mntroot ro`.
 - Download NOS_photoframe.
-- Copy the files, or extract the tar-ball to `/mnt/us/extensions/nos`, so that there is this file/directory structure on the device:
+- Copy the files, or extract the tar-ball to `/mnt/us/extensions/`, so that there is this file/directory structure on the device:
   ```
   /mnt/us/extensions/nos_photoframe/
     |-- bin/
