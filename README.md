@@ -1,4 +1,4 @@
-# NOS_photofame application
+# NOS_photoframe application
 
 ## SYNOPSIS
 

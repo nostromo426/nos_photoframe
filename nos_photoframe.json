@@ -3,9 +3,8 @@
   "comment002": "",
   "comment003": "start/stop/configure/uninstall NOS_photoframe",
   "comment004": "",
-  "comment005": "kual_helper: 2026-30-08/23/26 20:30:28 ",
-  "comment006": "based on https://github.com/aesuli/Kindle-Photo-Frame",
-  "comment007": "",
+  "comment005": "based on https://github.com/aesuli/Kindle-Photo-Frame",
+  "comment006": "",
   "items": [
     {
       "name": "nos_photoframe",
